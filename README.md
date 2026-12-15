@@ -1,6 +1,8 @@
 CompanyNumberField
 ==================
 
+[![Tests](https://github.com/atk14/CompanyNumberField/actions/workflows/tests.yml/badge.svg)](https://github.com/atk14/CompanyNumberField/actions/workflows/tests.yml)
+
 CompanyNumberField is a field for entering company registration numbers ("IČ" or "IČO" in Czech) into forms in ATK14 applications.
 
 Installation
