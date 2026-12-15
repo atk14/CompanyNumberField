@@ -3,6 +3,11 @@ Change Log
 
 All notable changes to CompanyNumberField will be documented in this file.
 
+## [0.1.5] - 2026-12-15
+
+* a004272 - Added company number patterns for 12 more EU countries, fixed IT/LV/SI
+* c7c093b - Package is compatible with PHP>=7.1
+
 ## [0.1.4] - 2025-07-22
 
 * 6782c10 - Package is compatible with PHP >= 7.0.0
