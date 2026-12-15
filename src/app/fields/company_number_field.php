@@ -30,12 +30,24 @@ class CompanyNumberField extends RegexField {
 			"format_hints" => array(
 				"CZ" => _("Enter the company number as eight digits"),
 				"SK" => _("Enter the company number as eight digits"),
-				"SI" => _("Enter the company number as seven digits"),
+				"SI" => _("Enter the company number as seven digits, or ten digits including the unit suffix"),
 				"PL" => _("Enter the company number as nine digits"),
 				"LT" => _("Enter the company number as nine digits"),
-				"LV" => _("Enter the company number as LV and eleven digits"),
-				"IT" => _("Enter the company number as ten digits"),
+				"LV" => _("Enter the company number as eleven digits, optionally prefixed with LV"),
+				"IT" => _("Enter the company number as eleven digits"),
 				"HU" => _("Enter the company number as eight digits"),
+				"DE" => _("Enter the company number in the format HRB 123456 or HRA 123456"),
+				"AT" => _("Enter the company number in the format FN 123456a"),
+				"BE" => _("Enter the company number as ten digits"),
+				"FR" => _("Enter the company number as nine digits (SIREN)"),
+				"NL" => _("Enter the company number as eight digits (KvK number)"),
+				"BG" => _("Enter the company number as nine or thirteen digits"),
+				"FI" => _("Enter the company number in the format 1234567-8"),
+				"SE" => _("Enter the company number as ten digits, e.g. 123456-7890"),
+				"PT" => _("Enter the company number as nine digits"),
+				"ES" => _("Enter the company number as one letter, seven digits and a final check character"),
+				"DK" => _("Enter the company number as eight digits (CVR number)"),
+				"GR" => _("Enter the company number as nine digits"),
 			),
 		);
 
@@ -131,12 +143,24 @@ class CompanyNumberField extends RegexField {
 CompanyNumberField::$Patterns = array(
 	"CZ" => '(\d{6,8})',
 	"SK" => '\d{8}',
-	"SI" => '\d{7}',
+	"SI" => '(\d{10}|\d{7})',
 	"PL" => '\d{9}',
 	"LT" => '\d{9}',
-	"LV" => '(LV)\s*(\d{11})',
-	"IT" => '\d{10}',
+	"LV" => '(LV)?\s*(\d{11})',
+	"IT" => '\d{11}',
 	"HU" => '\d{8}',
+	"DE" => '(HRA|HRB)\s*(\d{1,6})',
+	"AT" => '(FN)\s*(\d{1,6})\s*([A-Z])',
+	"BE" => '\d{10}',
+	"FR" => '\d{9}',
+	"NL" => '\d{8}',
+	"BG" => '(\d{13}|\d{9})',
+	"FI" => '\d{7}-\d',
+	"SE" => '\d{6}-?\d{4}',
+	"PT" => '\d{9}',
+	"ES" => '[A-Z]\d{7}[A-Z0-9]',
+	"DK" => '\d{8}',
+	"GR" => '\d{9}',
 );
 
 CompanyNumberField::$OutputFilters = array(
@@ -144,6 +168,18 @@ CompanyNumberField::$OutputFilters = array(
 		return str_repeat("0",8-strlen($matches[1])).$matches[1]; // "123456" -> "00123456"
 	},
 	"LV" => function($matches){
-		return $matches[1].$matches[2]; // "LV 12345678901" -> "LV12345678901"
-	}
+		return $matches[1].$matches[2]; // "LV 12345678901" -> "LV12345678901"; "12345678901" -> "12345678901"
+	},
+	"SI" => function($matches){
+		return strlen($matches[0])===7 ? $matches[0]."000" : $matches[0]; // "1234565" -> "1234565000"
+	},
+	"DE" => function($matches){
+		return $matches[1].$matches[2]; // "HRB 123456" -> "HRB123456"
+	},
+	"AT" => function($matches){
+		return $matches[1].$matches[2].$matches[3]; // "FN 123456 A" -> "FN123456A"
+	},
+	"SE" => function($matches){
+		return str_replace("-","",$matches[0]); // "123456-7890" -> "1234567890"
+	},
 );
