@@ -5,6 +5,32 @@ CompanyNumberField
 
 CompanyNumberField is a field for entering company registration numbers ("IČ" or "IČO" in Czech) into forms in ATK14 applications.
 
+Supported countries
+--------------------
+
+| Code | Country |
+| ---- | ------- |
+| AT | Austria |
+| BE | Belgium |
+| BG | Bulgaria |
+| CZ | Czech Republic |
+| DE | Germany |
+| DK | Denmark |
+| ES | Spain |
+| FI | Finland |
+| FR | France |
+| GR | Greece |
+| HU | Hungary |
+| IT | Italy |
+| LT | Lithuania |
+| LV | Latvia |
+| NL | Netherlands |
+| PL | Poland |
+| PT | Portugal |
+| SE | Sweden |
+| SI | Slovenia |
+| SK | Slovakia |
+
 Installation
 ------------
 
